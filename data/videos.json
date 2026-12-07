@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T07:43:16+00:00",
+ "generated_at": "2026-12-07T08:22:40+00:00",
  "sections": [
   {
    "name": "Географія України",
@@ -125,7 +125,8 @@
    "section": "Марафони читання",
    "type": "Медіатека: категорія",
    "map": "область з опису",
-   "ok": true,
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Read timed out. (read timeout=30)",
    "count": 897
   },
   {
@@ -23959,5 +23960,7 @@
    "preview": "https://drive.google.com/file/d/1z54E3C6z_RTdcz3BS5JlfOdRjTtII-ap/preview"
   }
  ],
- "errors": []
+ "errors": [
+  "«Національний марафон читання 2026»: HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Read timed out. (read timeout=30)"
+ ]
 }
