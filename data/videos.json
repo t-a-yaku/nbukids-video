@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T14:51:50+00:00",
+ "generated_at": "2026-12-13T13:33:55+00:00",
  "sections": [
   {
    "name": "Географія України",
@@ -126,7 +126,7 @@
    "type": "Медіатека: категорія",
    "map": "область з опису",
    "ok": false,
-   "error": "502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/natsionalnyi-marafon-chytannia-2026?format=feed&type=rss&limitstart=0",
+   "error": "HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/natsionalnyi-marafon-chytannia-2026?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3dd9d30>, 'Connection to medi",
    "count": 897
   },
   {
@@ -136,7 +136,7 @@
    "type": "Медіатека: категорія",
    "map": "ні",
    "ok": false,
-   "error": "502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/knyzhky-ozhyvaiut?format=feed&type=rss&limitstart=0",
+   "error": "HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/knyzhky-ozhyvaiut?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3dd9610>, 'Connection to mediateka.chl.kiev.ua ",
    "count": 9
   },
   {
@@ -146,7 +146,7 @@
    "type": "Медіатека: категорія",
    "map": "ні",
    "ok": false,
-   "error": "502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/bukvohraika-vpodobaika?format=feed&type=rss&limitstart=0",
+   "error": "HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/bukvohraika-vpodobaika?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3ddae70>, 'Connection to mediateka.chl.kie",
    "count": 19
   },
   {
@@ -156,7 +156,7 @@
    "type": "Медіатека: категорія",
    "map": "ні",
    "ok": false,
-   "error": "502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/maisternia-shistorii?format=feed&type=rss&limitstart=0",
+   "error": "HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/maisternia-shistorii?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3ddb740>, 'Connection to mediateka.chl.kiev.",
    "count": 9
   },
   {
@@ -23964,9 +23964,9 @@
   }
  ],
  "errors": [
-  "«Національний марафон читання 2026»: 502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/natsionalnyi-marafon-chytannia-2026?format=feed&type=rss&limitstart=0",
-  "«Книжки оживають (Медіатека)»: 502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/knyzhky-ozhyvaiut?format=feed&type=rss&limitstart=0",
-  "«БуквоГрайка – Вподобайка»: 502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/bukvohraika-vpodobaika?format=feed&type=rss&limitstart=0",
-  "«Майстерня ШІсторій»: 502 Server Error: Bad Gateway for url: https://mediateka.chl.kiev.ua/videoteka/maisternia-shistorii?format=feed&type=rss&limitstart=0"
+  "«Національний марафон читання 2026»: HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/natsionalnyi-marafon-chytannia-2026?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3dd9d30>, 'Connection to medi",
+  "«Книжки оживають (Медіатека)»: HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/knyzhky-ozhyvaiut?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3dd9610>, 'Connection to mediateka.chl.kiev.ua ",
+  "«БуквоГрайка – Вподобайка»: HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/bukvohraika-vpodobaika?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3ddae70>, 'Connection to mediateka.chl.kie",
+  "«Майстерня ШІсторій»: HTTPSConnectionPool(host='mediateka.chl.kiev.ua', port=443): Max retries exceeded with url: /videoteka/maisternia-shistorii?format=feed&type=rss&limitstart=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mediateka.chl.kiev.ua', port=443) at 0x73ffb3ddb740>, 'Connection to mediateka.chl.kiev."
  ]
 }
