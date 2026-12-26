@@ -111,11 +111,14 @@
       for (var i = 0; i < words.length; i++) {
         var w = words[i];
         if (all.indexOf(w) === -1) return;
-        score += title.indexOf(w) !== -1 ? (title.indexOf(w) === 0 || title.indexOf(" " + w) !== -1 ? 3 : 2) : 1;
+        score += title.indexOf(w) !== -1 || (it.k && it._x.indexOf(w) !== -1) ? (it.k || title.indexOf(w) === 0 || title.indexOf(" " + w) !== -1 ? 3 : 2) : 1;
       }
       found.push({ it: it, score: score });
     });
-    found.sort(function (a, b) { return b.score - a.score || (b.it.d > a.it.d ? 1 : -1); });
+    found.sort(function (a, b) { 
+      return b.score - a.score || (b.it.k ? 1 : 0) - (a.it.k ? 1 : 0) ||
+        (b.it.d === a.it.d ? 0 : b.it.d > a.it.d ? 1 : -1);
+    });
 
     var bySec = {};
     found.forEach(function (f) { bySec[f.it.s] = (bySec[f.it.s] || 0) + 1; });
@@ -128,11 +131,13 @@
       }).join("");
 
     var shown = found.filter(function (f) { return secFilter === -1 || f.it.s === secFilter; }).slice(0, 120);
-    status.textContent = found.length ? "Знайдено " + plural(found.length, "відео", "відео", "відео") : "Нічого не знайдено. Спробуйте інше або коротше слово.";
+    var pres = found.filter(function (f) { return f.it.k; }).length, vids = found.length - pres;
+    status.textContent = found.length ? "Знайдено " + [vids ? plural(vids, "відео", "відео", "відео") : "",
+      pres ? plural(pres, "презентація", "презентації", "презентацій") : ""].filter(Boolean).join(" і ") : "Нічого не знайдено. Спробуйте інше або коротше слово.";
     results.innerHTML = shown.map(function (f) {
       var it = f.it;
       return '<a class="card" href="' + root + esc(it.u) + '">' +
-        '<span class="thumb"><img src="' + (it.th ? esc(it.th) : root + "assets/no-thumb.svg") + '" alt="" width="320" height="180" loading="lazy"><span class="play" aria-hidden="true"></span></span>' +
+        '<span class="thumb"><img src="' + (it.th ? esc(it.th) : root + "assets/" + (it.k ? "prezentatsiia.svg" : "no-thumb.svg")) + '" alt="" width="320" height="180" loading="lazy">' + (it.k ? "" : '<span class="play" aria-hidden="true"></span>') + "</span>" +
         '<span class="card-body"><span class="card-title">' + esc(it.t) + "</span>" +
         '<span class="card-meta">' + esc(it.p) + (it.d ? " · " + hdate(it.d) : "") + "</span>" +
         (it.r ? '<span class="chip">📍 ' + esc(it.r.replace(" область", "")) + "</span>" : "") +
@@ -156,6 +161,7 @@
     .then(function (data) {
       data.items.forEach(function (it) {
         it._t = norm(it.t);
+        it._x = norm([it.r, it.x].join(" "));
         it._all = norm([it.t, it.p, it.r, data.sections[it.s], it.x].join(" "));
       });
       index = data;

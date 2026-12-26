@@ -69,6 +69,21 @@ home = (site / "index.html").read_text(encoding="utf-8")
 if len(re.findall(r'href="oblast/[a-z-]+/" aria-label', home)) < 27:
     problems.append("на карті головної сторінки не всі 27 регіонів")
 
+# пошук охоплює і відео, і презентації, а кожен результат веде на справжню сторінку
+index = json.loads((site / "search.json").read_text(encoding="utf-8"))["items"]
+shown = set(re.findall(r'drive\.google\.com/file/d/([\w-]+)/preview',
+                       "".join(p.read_text(encoding="utf-8") for p in (site / "oblast").rglob("*.html"))))
+found = [it for it in index if it.get("k") == "p"]
+if len(found) < len(shown):
+    problems.append(f"у пошуку {len(found)} презентацій, а на сторінках областей {len(shown)}")
+for it in index:
+    path, _, anchor = it["u"].partition("#")
+    target = site / path / "index.html"
+    if not target.exists():
+        problems.append(f"пошук веде на неіснуючу сторінку: {it['u']}")
+    elif anchor and f'id="{anchor}"' not in target.read_text(encoding="utf-8"):
+        problems.append(f"на сторінці {path} немає блоку #{anchor}")
+
 for p in problems[:40]:
     print("ПОМИЛКА", p)
 print(f"Перевірено сторінок: {len(pages)}; проблем: {len(problems)}")
