@@ -77,6 +77,9 @@ REGIONS = [
     ("Чернігівська область", "chernihivska", "Чернігівська"),
 ]
 
+# Більші файли переглядач Google Диска не відкриває: замість нього показуємо пояснення і кнопку «Завантажити»
+DRIVE_PREVIEW_LIMIT = 100_000_000
+
 # Обласні центри: щоб презентація про область знаходилась у пошуку і за назвою головного міста
 CENTERS = {
     "Автономна Республіка Крим": "Сімферополь", "Вінницька область": "Вінниця", "Волинська область": "Луцьк",
@@ -232,7 +235,10 @@ def prepare(data: dict) -> dict:
     for p in data.get("presentations", []):
         reg = regions.get(p.get("region") or "")
         # Файли .pptx з Диска показуються лише через переглядач Диска (до ~100 МБ)
+        size = p.get("size") or 0
         p = {**p, "region_obj": reg,
+             "too_big": size > DRIVE_PREVIEW_LIMIT, "size_mb": round(size / 1_000_000),
+             "download": f"https://drive.google.com/uc?export=download&id={p['file_id']}",
              "embed": f"https://drive.google.com/file/d/{p['file_id']}/preview",
              "open": f"https://drive.google.com/file/d/{p['file_id']}/view"}
         if reg:

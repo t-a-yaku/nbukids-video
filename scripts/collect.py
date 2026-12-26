@@ -264,6 +264,30 @@ def resolve_mediateka_mp4(page_url: str, http=requests) -> str | None:
     return src if src.startswith("http") else MEDIATEKA + "/" + src.lstrip("/")
 
 
+# ───────────────────────── Презентації ─────────────────────────
+
+def drive_file_size(file_id: str, http=requests) -> int | None:
+    """Розмір відкритого файлу Google Диска в байтах, без ключів; None — не вдалося дізнатися.
+
+    Малий файл Диск віддає одразу (розмір у Content-Length, сам файл не завантажуємо),
+    а для великого показує сторінку-попередження, де розмір написано в дужках: «(118M)»."""
+    try:
+        r = http.get("https://drive.google.com/uc", params={"export": "download", "id": file_id},
+                     headers=UA, timeout=30, stream=True)
+        try:
+            r.raise_for_status()
+            if "text/html" not in r.headers.get("Content-Type", ""):
+                return int(r.headers.get("Content-Length") or 0) or None
+            m = re.search(r"\((\d+(?:[.,]\d+)?)\s?([KMG])\)", r.text)
+            if not m:
+                return None
+            return int(float(m.group(1).replace(",", ".")) * 1024 ** "_KMG".index(m.group(2)))
+        finally:
+            r.close()
+    except Exception:
+        return None
+
+
 # ───────────────────────── Збирання ─────────────────────────
 
 def load_previous() -> dict:
@@ -371,10 +395,12 @@ def build(registry: dict, yt_key: str, previous: dict, http=requests) -> dict:
         sources.append(src)
 
     presentations = []
+    prev_size = {p["file_id"]: p.get("size") for p in previous.get("presentations", [])}
     for r in registry.get("Презентації", []):
         fid = col(r, "Ідентифікатор")
         if fid and yes(col(r, "Показувати") or "так"):
             presentations.append({"title": col(r, "Назва"), "file_id": fid, "region": col(r, "Область") or None,
+                                  "size": drive_file_size(fid, http) or prev_size.get(fid),
                                   "preview": f"https://drive.google.com/file/d/{fid}/preview"})
 
     unknown = sorted({v["region"] for v in videos if v.get("region") and v["region"] not in OBLASTS})

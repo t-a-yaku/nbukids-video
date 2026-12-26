@@ -40,8 +40,19 @@
   <div class="block-head"><h2>Презентації</h2></div>
   {% for p in reg.presentations %}
   <figure class="pres">
+    {% if p.too_big %}
+    <div class="pres-big">
+      <img src="{{ root }}assets/prezentatsiia.svg" alt="" width="320" height="180">
+      <div>
+        <p>Ця презентація завелика, щоб відкрити її просто тут. Завантажте її та перегляньте на своєму пристрої. Файл важить {{ p.size_mb }} МБ, тож краще скористатися вай-фаєм. Google Диск перепитає, бо не перевіряє такі великі файли на віруси: підтвердьте завантаження.</p>
+        <a class="btn" href="{{ p.download }}" rel="noopener">Завантажити</a>
+      </div>
+    </div>
+    <figcaption>{{ p.title }}</figcaption>
+    {% else %}
     <div class="ratio"><iframe src="{{ p.embed }}" title="{{ p.title }}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
     <figcaption>{{ p.title }} <a href="{{ p.open }}" rel="noopener">Відкрити на весь екран ↗</a></figcaption>
+    {% endif %}
   </figure>
   {% endfor %}
 </section>

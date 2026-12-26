@@ -24,8 +24,12 @@ PLAYER = '<video id="player"><source type="video/mp4" src="/images/video/nbu/092
 
 
 class Resp:
-    def __init__(self, status=200, text="", js=None):
+    def __init__(self, status=200, text="", js=None, headers=None):
         self.status_code, self.text, self._js = status, text, js
+        self.headers = headers or {}
+
+    def close(self):
+        pass
 
     def json(self):
         return self._js
@@ -41,11 +45,21 @@ def yt_item(vid, title, desc=""):
             "contentDetails": {"videoId": vid, "videoPublishedAt": "2024-05-05T00:00:00Z"}}
 
 
+DRIVE = {
+    "SMALL": Resp(headers={"Content-Type": "application/octet-stream", "Content-Length": "68397471"}),
+    "BIG": Resp(text='<span class="uc-name-size"><a href="#">Місто (2).pptx</a> (118M)</span>', headers={"Content-Type": "text/html; charset=utf-8"}),
+    "PRIVATE": Resp(text="<html>Sign in</html>", headers={"Content-Type": "text/html"}),
+    "1xFK": Resp(headers={"Content-Type": "application/octet-stream", "Content-Length": "68397471"}),
+}
+
+
 class FakeHTTP:
     calls = []
 
-    def get(self, url, params=None, headers=None, timeout=None):
+    def get(self, url, params=None, headers=None, timeout=None, stream=False):
         self.calls.append(url)
+        if "drive.google.com/uc" in url:
+            return DRIVE.get(params["id"], Resp(500))
         if "playlistItems" in url:
             pl, tok = params["playlistId"], params.get("pageToken")
             if pl == "PL_BROKEN":
@@ -129,6 +143,10 @@ checks = {
     "джерело у вимкненому розділі: попередження": any("Службове" in e for e in data["errors"]),
     "невідома область: попередження": any("Атлантида" in e for e in data["errors"]),
     "презентації: лише увімкнені": [p["file_id"] for p in data["presentations"]] == ["1xFK"],
+    "презентації: розмір файлу": data["presentations"][0]["size"] == 68397471,
+    "розмір великого файлу зі сторінки-попередження": collect.drive_file_size("BIG", FakeHTTP()) == 118 * 1024 ** 2,
+    "розмір закритого файлу невідомий": collect.drive_file_size("PRIVATE", FakeHTTP()) is None,
+    "розмір, коли Диск не відповів": collect.drive_file_size("NONE", FakeHTTP()) is None,
     "презентації: адреса перегляду": data["presentations"][0]["preview"].endswith("/1xFK/preview"),
 }
 
